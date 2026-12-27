@@ -24,7 +24,11 @@ while read -r domain key kind expected; do
   fi
   changes=$((changes + 1))
   if [ "$action" = apply ]; then
-    /usr/bin/defaults write "$domain" "$key" "-$kind" "$expected"
+    value=$expected
+    if [ "$kind" = bool ]; then
+      if [ "$expected" = 1 ]; then value=true; else value=false; fi
+    fi
+    /usr/bin/defaults write "$domain" "$key" "-$kind" "$value"
   fi
 done <<'PREFERENCES'
 NSGlobalDomain AppleKeyboardUIMode int 3

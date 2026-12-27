@@ -38,6 +38,7 @@ first_day() {
 first_day managed --include=files
 first_day diff --exclude=dirs
 mkdir -p "$HOME/.config/ghostty" "$HOME/.config/zsh" \
+  "$HOME/.gemini/antigravity-cli" \
   "$HOME/Library/Application Support/Code/User"
 first_day apply --exclude=dirs
 first_day diff --exclude=dirs
@@ -61,14 +62,16 @@ xargs -n 1 code --install-extension < first-day/vscode-extensions.txt
 
 ## Enroll accounts and SSH
 
-- Sign into Chrome, Telegram, Codex and Antigravity. Launch Caffeine and test its
-  menu action. Open a fresh Ghostty window and verify Starship, Git aliases,
-  completion and the theme.
+- Sign into Chrome, Telegram, Codex and Antigravity. In Antigravity CLI (`agy`),
+  enable the custom status line with `/statusline ~/.gemini/antigravity-cli/statusline.sh`.
+  Launch Caffeine and test its menu action. Open a fresh Ghostty window and verify
+  Starship, Git aliases, completion and the theme.
 - Sign in to Tailscale, approve the macOS extension if prompted, and verify a
   known tailnet device is reachable. Use the standalone app from the Brewfile.
   See [Tailscale's macOS variants](https://tailscale.com/docs/concepts/macos-variants).
 - For GitHub, create a new passphrase-protected Ed25519 key for this laptop using
-  a distinct filename, such as `~/.ssh/github_personal_ed25519`. Follow
+  a filename of the form `~/.ssh/<hostname>_<username>_<purpose>_ed25519`,
+  such as `~/.ssh/M1_xmarcos_github-personal_ed25519`. Follow
   [GitHub's macOS SSH guide](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
   to add it to the agent and Apple Keychain. Register the public key, then verify
   with `ssh -T git@github.com` and an actual SSH clone. Enroll any other SSH
