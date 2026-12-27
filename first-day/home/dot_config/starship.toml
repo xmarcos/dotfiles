@@ -1,0 +1,16 @@
+add_newline = false
+
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[battery]
+disabled = true
+
+[hostname]
+ssh_only = false
+
+[username]
+show_always = true

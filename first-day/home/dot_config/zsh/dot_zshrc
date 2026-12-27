@@ -1,0 +1,30 @@
+setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS
+
+HISTFILE="$ZDOTDIR/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_VERIFY HIST_IGNORE_DUPS HIST_EXPIRE_DUPS_FIRST
+
+typeset -U fpath
+if [[ -d /opt/homebrew/share/zsh/site-functions ]]; then
+  fpath=(/opt/homebrew/share/zsh/site-functions "${fpath[@]}")
+fi
+autoload -Uz compinit
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+compinit
+
+bindkey '^[[H' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[[1;9C' forward-word
+bindkey '^[[1;9D' backward-word
+
+alias g='git'
+alias gb='git branch'
+alias gc='git commit -v'
+alias gco='git checkout'
+alias gr='git remote'
+alias gst='git status -u'
+
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
+fi

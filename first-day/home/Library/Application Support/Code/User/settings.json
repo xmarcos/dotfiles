@@ -1,0 +1,55 @@
+{
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  },
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
+  },
+  "[yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "editor.fontFamily": "JetBrains Mono, Fira Mono, Menlo, Monaco, Courier New, monospace",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 16,
+  "editor.minimap.enabled": false,
+  "editor.tabSize": 2,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "extensions.autoCheckUpdates": false,
+  "extensions.autoUpdate": "off",
+  "files.associations": {
+    ".chezmoiignore": "ignore",
+    "dot_gitignore": "ignore",
+    ".env": "ini"
+  },
+  "git.autofetch": true,
+  "markdownlint.config": {
+    "no-inline-html": {
+      "allowed_elements": ["img", "sup"]
+    }
+  },
+  "redhat.telemetry.enabled": false,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "manual",
+  "vsicons.dontShowNewVersionMessage": true,
+  "window.zoomLevel": -1,
+  "workbench.colorTheme": "Dracula Theme",
+  "workbench.enableExperiments": false,
+  "workbench.fontAliasing": "antialiased",
+  "workbench.iconTheme": "vscode-icons",
+  "workbench.preferredDarkColorTheme": "Dracula Theme",
+  "workbench.settings.enableNaturalLanguageSearch": false,
+  "workbench.startupEditor": "newUntitledFile"
+}

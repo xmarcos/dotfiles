@@ -1,0 +1,7 @@
+ms-vscode-remote.remote-containers
+dracula-theme.theme-dracula
+vscode-icons-team.vscode-icons
+davidanson.vscode-markdownlint
+editorconfig.editorconfig
+esbenp.prettier-vscode
+redhat.vscode-yaml

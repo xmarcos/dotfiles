@@ -1,0 +1,7 @@
+export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+
+# Cover non-login shells, including shells opened by GUI applications.
+typeset -U path
+if [[ -d /opt/homebrew/bin ]]; then
+  path=(/opt/homebrew/bin /opt/homebrew/sbin "${path[@]}")
+fi

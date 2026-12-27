@@ -1,0 +1,4 @@
+font-family = JetBrains Mono
+theme = Dracula
+auto-update = off
+mouse-hide-while-typing = true
