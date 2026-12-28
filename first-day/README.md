@@ -13,9 +13,9 @@ brew bundle check --no-upgrade --verbose --file=first-day/Brewfile
 brew bundle install --no-upgrade --file=first-day/Brewfile
 ```
 
-The profile includes Chrome, Ghostty, Codex CLI, Antigravity CLI, Tailscale,
-VS Code, Telegram and Caffeine. It also includes the shell and configuration tools
-they use. Use the Git bundled with the Apple Command Line Tools.
+The profile includes Chrome, Ghostty, Codex CLI, Antigravity CLI, GitHub CLI (`gh`),
+Tailscale, VS Code, Telegram and Caffeine. It also includes the shell and
+configuration tools they use. Use the Git bundled with the Apple Command Line Tools.
 
 ## Review and apply settings
 
@@ -85,6 +85,11 @@ xargs -n 1 code --install-extension < first-day/vscode-extensions.txt
   destinations individually. Restore an existing key from its approved recovery
   source if a destination requires that identity. Keep the old laptop available
   until each required destination works.
+
+- After registering the SSH key, run `gh auth status`. If you need to sign in,
+  run `gh auth login --hostname github.com --git-protocol ssh --web --skip-ssh-key`.
+  Verify the active account with `gh api user --jq .login`. Keep credentials
+  in the macOS Keychain and out of Git.
 
 ## Prove the container workflow
 

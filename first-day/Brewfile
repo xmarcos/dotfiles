@@ -1,5 +1,6 @@
 # Host tools for the terminal and machine setup.
 brew "chezmoi"
+brew "gh"
 brew "ripgrep"
 brew "rtk"
 brew "starship"
