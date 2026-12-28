@@ -37,7 +37,7 @@ first_day() {
 
 first_day managed --include=files
 first_day diff --exclude=dirs
-mkdir -p "$HOME/.config/ghostty" "$HOME/.config/zsh" \
+mkdir -p "$HOME/.codex" "$HOME/.config/ghostty" "$HOME/.config/zsh" \
   "$HOME/.gemini/antigravity-cli" \
   "$HOME/Library/Application Support/Code/User"
 first_day apply --exclude=dirs
@@ -62,9 +62,16 @@ xargs -n 1 code --install-extension < first-day/vscode-extensions.txt
 
 ## Enroll accounts and SSH
 
-- Sign into Chrome, Telegram, Codex and Antigravity. In Antigravity CLI (`agy`),
-  enable the custom status line with `/statusline ~/.gemini/antigravity-cli/statusline.sh`.
-  Launch Caffeine and test its menu action. Open a fresh Ghostty window and verify
+- Sign into Chrome, Telegram, Codex and Antigravity. Restart the two CLIs after
+  applying the profile. Chezmoi merges the status line settings into each
+  local config, preserving unrelated settings. Keep the live config files
+  out of Git and edit the corresponding `modify_private_*` scripts instead.
+  Codex shows the model and reasoning level, remaining context, directory,
+  five-hour and weekly limits, and used tokens. Antigravity shows the model,
+  context bar, input/output tokens, Gemini quotas, Git branch and directory.
+  It caches `agy usage --json` under `~/Library/Caches/antigravity-cli` for
+  90 seconds. The first refresh may take a few seconds.
+- Launch Caffeine and test its menu action. Open a fresh Ghostty window and verify
   Starship, Git aliases, completion and the theme.
 - Sign in to Tailscale, approve the macOS extension if prompted, and verify a
   known tailnet device is reachable. Use the standalone app from the Brewfile.

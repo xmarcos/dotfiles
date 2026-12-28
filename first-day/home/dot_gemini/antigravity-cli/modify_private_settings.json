@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+"""Merge the command into Antigravity's local settings."""
+import json
+import sys
+
+source = sys.stdin.read()
+settings = json.loads(source or "{}")
+settings.setdefault("statusLine", {}).update({
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": True,
+    "padding": 0,
+    "stack_with_default": False,
+})
+if source and settings == json.loads(source):
+    sys.stdout.write(source)
+else:
+    print(json.dumps(settings, indent=2, ensure_ascii=False))

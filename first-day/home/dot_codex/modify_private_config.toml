@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+"""Update only the Codex TUI status line, preserving comments and other settings."""
+import json
+import re
+import sys
+
+try:
+    import tomllib
+except ImportError:  # Apple Command Line Tools Python 3.9
+    from pip._vendor import tomli as tomllib
+
+items = ["model-with-reasoning", "context-remaining", "current-dir",
+         "five-hour-limit", "weekly-limit", "used-tokens"]
+source = sys.stdin.read()
+expected = tomllib.loads(source)
+tui = expected.setdefault("tui", {})
+if tui.get("status_line") == items:
+    sys.stdout.write(source)
+    sys.exit()
+
+entry = "status_line = " + json.dumps(items)
+header = re.search(r"(?m)^\s*\[tui\][ \t]*(?:#.*)?$", source)
+if not header:
+    updated = source.rstrip() + ("\n\n" if source.strip() else "") + "[tui]\n" + entry + "\n"
+elif "status_line" not in tui:
+    updated = source[:header.end()] + "\n" + entry + source[header.end():]
+else:
+    match = re.compile(r"(?m)^[ \t]*status_line\s*=\s*\[[^\]]*\]").search(source, header.end())
+    if not match:
+        sys.exit("Please normalize the Codex [tui] status_line array first.")
+    updated = source[:match.start()] + entry + source[match.end():]
+
+tui["status_line"] = items
+if tomllib.loads(updated) != expected:
+    sys.exit("Refusing to change unrelated Codex settings.")
+sys.stdout.write(updated)
