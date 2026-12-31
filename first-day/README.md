@@ -69,6 +69,19 @@ Keep project-specific extensions in the project's Dev Container config.
 xargs -n 1 code --install-extension < first-day/vscode-extensions.txt
 ```
 
+## Optional window cycling on the Latin American MacBook keyboard
+
+Run `sh first-day/window-cycle.sh check` to see whether the current keyboard
+and input source qualify. Run `sh first-day/window-cycle.sh install` to enable
+a per-user login agent. It assigns Command + | (key code 10 on this MacBook)
+to Move focus to next window only while the Latin American layout is active
+and macOS sees only built-in keyboards. An external keyboard suspends the
+override even if you keep typing on the laptop. Existing custom bindings
+take precedence.
+
+Run `sh first-day/window-cycle.sh remove` before enabling Cuco. This removes
+the agent and restores the default shortcut if the agent set it.
+
 ## Enroll accounts and SSH
 
 - Sign into ChatGPT, Chrome, Telegram, Codex and Antigravity. Restart the two CLIs after
