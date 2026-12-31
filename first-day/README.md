@@ -13,8 +13,8 @@ brew bundle check --no-upgrade --verbose --file=first-day/Brewfile
 brew bundle install --no-upgrade --file=first-day/Brewfile
 ```
 
-The profile includes Chrome, Ghostty, Codex CLI, Antigravity CLI, GitHub CLI (`gh`),
-Tailscale, VS Code, Telegram and Caffeine. It also includes the shell and
+The profile includes ChatGPT, Chrome, Ghostty, Codex CLI, Antigravity CLI, GitHub CLI (`gh`),
+Cloudflare Wrangler, Tailscale, VS Code, Telegram and Caffeine. It also includes the shell and
 configuration tools they use. Use the Git bundled with the Apple Command Line Tools.
 
 ## Review and apply settings
@@ -44,13 +44,22 @@ first_day apply --exclude=dirs
 first_day diff --exclude=dirs
 sh first-day/macos.sh check
 sh first-day/macos.sh apply
+killall Dock
 sh first-day/macos.sh check
 ```
 
 An empty second diff means the managed files match. The preference check exits 1
-when it sees differences. After applying macOS settings, relaunch Finder and the
-Dock or sign out and back in. The preference list covers keyboard navigation,
+when it sees differences. After applying macOS settings, relaunch Finder or
+sign out and back in. The preference list covers keyboard navigation,
 filename extensions, Dock layout and Finder behavior.
+
+Edit `first-day/dock-unpin.txt` to choose which app icons to unpin. Each
+line lists a bundle identifier followed by an optional comment. Remove or
+comment out a line to keep that app pinned. Preview with
+`swift first-day/dock.swift check`. The macOS apply step saves the previous
+pins under `~/.local/state/dotfiles` (or `$XDG_STATE_HOME/dotfiles`) before
+changing them. It preserves other pins and folders. Running apps remain
+visible until you quit them. No apps are uninstalled.
 
 The VS Code settings adapt the work profile for fonts, theme, formatting and
 editor behavior. Install the extension selection once before launching VS Code.
@@ -62,7 +71,7 @@ xargs -n 1 code --install-extension < first-day/vscode-extensions.txt
 
 ## Enroll accounts and SSH
 
-- Sign into Chrome, Telegram, Codex and Antigravity. Restart the two CLIs after
+- Sign into ChatGPT, Chrome, Telegram, Codex and Antigravity. Restart the two CLIs after
   applying the profile. Chezmoi merges the status line settings into each
   local config, preserving unrelated settings. Keep the live config files
   out of Git and edit the corresponding `modify_private_*` scripts instead.

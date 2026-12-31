@@ -43,6 +43,12 @@ com.apple.finder _FXSortFoldersFirst bool 1
 com.apple.finder FXDefaultSearchScope string SCcf
 PREFERENCES
 
+dock_result=0
+/usr/bin/swift "$(dirname "$0")/dock.swift" "$action" || dock_result=$?
+if [ "$dock_result" -ne 0 ]; then
+  exit "$dock_result"
+fi
+
 if [ "$changes" -eq 0 ]; then
   printf 'macOS preferences match the first-day profile.\n'
 elif [ "$action" = apply ]; then

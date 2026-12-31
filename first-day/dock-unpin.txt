@@ -1,0 +1,18 @@
+com.apple.apps.launcher # Apps
+com.apple.Safari # Safari
+com.apple.MobileSMS # Messages
+com.apple.mail # Mail
+com.apple.Maps # Maps
+com.apple.Photos # Photos
+com.apple.FaceTime # FaceTime
+com.apple.mobilephone # Phone
+com.apple.iCal # Calendar
+com.apple.AddressBook # Contacts
+com.apple.reminders # Reminders
+com.apple.Notes # Notes
+com.apple.TV # TV
+com.apple.Music # Music
+com.apple.games # Games
+com.apple.AppStore # App Store
+com.apple.ScreenContinuity # iPhone Mirroring
+com.apple.dt.Devices # Device Hub
